@@ -82,7 +82,6 @@ ol h3{margin-bottom:6px}
 .place .turn{max-width:700px}
 .pool{position:relative;margin:0;height:clamp(520px,67vw,1000px);max-height:115vh;background:linear-gradient(var(--fog) 40%,var(--water) 60%);overflow:hidden}
 .pool img{width:100%;height:100%;object-fit:cover;object-position:48% 60%;display:block;-webkit-mask:linear-gradient(transparent,#000 24%,#000 78%,transparent);mask:linear-gradient(transparent,#000 24%,#000 78%,transparent)}
-.pool figcaption{position:absolute;left:0;right:0;top:56%;text-align:center;color:var(--pale);font:clamp(22px,2.6vw,32px)/1.2 Marcellus,Optima,serif;padding:0 20px}
 
 /* red */
 .red{background:var(--water);color:var(--pale)}
@@ -118,7 +117,7 @@ cite{font-style:normal;color:#c9a3a1}
 .surface{background:#050102;color:#e3c9c6;height:520vh}
 .view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;text-align:center}
 .view canvas{position:absolute;inset:0;width:100%;height:100%}
-.view p{position:absolute;left:0;right:0;bottom:13%;margin:auto;padding:0 20px;max-width:20em;text-wrap:balance;font:clamp(24px,3.2vw,40px)/1.25 Marcellus,Optima,serif}
+.view p{position:absolute;left:0;right:0;bottom:9%;margin:auto;padding:0 20px;max-width:20em;text-wrap:balance;font:clamp(24px,3.2vw,40px)/1.25 Marcellus,Optima,serif}
 .end{background:#050102;color:var(--pale)}
 .appt{max-width:760px;margin:auto;background:var(--water);padding:clamp(28px,5vw,60px)}
 .appt h2{margin-bottom:28px}
@@ -209,7 +208,6 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
 </section>
 <figure class="pool" data-s="2">
   <img src="images/redpool.jpg" alt="The same forest lake. The water is dark red.">
-  <figcaption>It doesn't freeze.</figcaption>
 </figure>
 
 <section class="band red" id="packages" data-s="3">
@@ -260,7 +258,7 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
 
 <section class="surface" id="surface" data-s="5">
   <div class="view">
-    <canvas id="hole" role="img" aria-label="The surface of the pool seen from far below: a pale circle ringed with snowy trees. People gather at the edge and look down as it shrinks away. The last one waves."></canvas>
+    <canvas id="hole" role="img" aria-label="The surface of the pool seen from far below: a pale sky ringed with pine trees. People in winter coats gather at the edge and look down, then leave. One comes back and holds up a hand."></canvas>
     <p>You can still see the surface from here.</p>
     <p>They've come to look for you.</p>
     <p>They've stopped looking.</p>
@@ -293,12 +291,13 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
   </div>
 </footer>
 <section class="last" data-s="5"><button class="btn" id="up">Return to the surface</button></section>
-<p class="credit">A parody. Red Pool Consulting is not a real business. Inspired by <a href="https://scpwiki.com/scp-354">“SCP-354”</a> by Dave Rapp, from the SCP Wiki. Photograph by stephlynch and Jim Sorbie, recolored at the top of the page. Both licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, as is this page.</p>
+<p class="credit">A parody. Red Pool Consulting is not a real business. Inspired by <a href="https://scpwiki.com/scp-354">“SCP-354”</a> by Dave Rapp, from the SCP Wiki. Photograph by stephlynch and Jim Sorbie, recolored at the top of the page. The view from underwater was made with an AI image generator. SCP material is licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, as is this page.</p>
 
 <div id="depth" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="veil"></div>
 
+<script src="images/below.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -340,55 +339,82 @@ function scroll(){
 }
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);
 
-// The surface, from below. Someone new arrives each time you look.
-const hole=$('hole'),hg=hole.getContext('2d'),sky=document.createElement('canvas'),q=sky.getContext('2d'),says=[...document.querySelectorAll('.view p')];
-sky.width=sky.height=1000;
-const rnd=i=>{const x=Math.sin(i*127.1+3)*43758.5;return x-Math.floor(x)};
-const trees=Array.from({length:40},(_,i)=>({a:i/40*6.283+rnd(i)*.16,h:105+rnd(i+90)**2*175,w:50+rnd(i+50)*26,c:rnd(i+20)})).sort((a,b)=>b.h-a.h);
-const folk=[3.35,2.75,.35,4.2,5.75,2.1,1.2],you=0;
+// The surface, from below. below.jpg holds three matching views side by side:
+// nobody, everybody, and everybody with the one who came back.
+const hole=$('hole'),says=[...document.querySelectorAll('.view p')],img=new Image();
 const smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
-function person(a,out,alpha,size,wave){
-  if(alpha<=0)return;
-  q.save();q.translate(500,500);q.rotate(a);q.translate(0,490+out);q.scale(size,size);q.globalAlpha=alpha;
-  q.fillStyle=q.strokeStyle=wave===undefined?'#160a0c':'#7d0f1b';
-  q.beginPath();q.moveTo(-40,30);q.bezierCurveTo(-42,-50,-46,-118,-18,-128);q.lineTo(18,-128);q.bezierCurveTo(46,-118,42,-50,40,30);q.fill();
-  q.beginPath();q.ellipse(0,-154,20,25,0,0,7);q.fill();
-  if(wave!==undefined){q.lineWidth=17;q.lineCap=q.lineJoin='round';q.beginPath();q.moveTo(26,-114);q.lineTo(62,-140);q.lineTo(62+Math.sin(wave)*24,-204);q.stroke()}
-  q.restore();
-}
-function scene(k,t){
-  q.clearRect(0,0,1000,1000);q.save();q.beginPath();q.arc(500,500,492,0,7);q.clip();
-  let f=q.createRadialGradient(500,500,40,500,500,500);f.addColorStop(0,'#f6f1f0');f.addColorStop(.6,'#cdc9c8');f.addColorStop(1,'#8d8685');
-  q.fillStyle=f;q.fillRect(0,0,1000,1000);
-  for(const e of trees){q.save();q.translate(500,500);q.rotate(e.a);q.translate(0,470);
-    for(const side of[-1,1]){q.fillStyle=side<0?`rgb(${196+e.c*26},${194+e.c*26},${193+e.c*26})`:`rgb(${138+e.c*34},${139+e.c*34},${138+e.c*34})`;
-      q.beginPath();q.moveTo(0,-e.h);for(let n=1;n<=5;n++){const y=-e.h+e.h*n/5,w=e.w*(.25+n*.15);q.lineTo(side*w,y);q.lineTo(side*w*.5,y-4)}q.lineTo(0,0);q.fill()}
-    q.restore()}
-  q.fillStyle='#ece7e6';q.beginPath();q.arc(500,500,500,0,7);
-  for(let i=120;i>=0;i--){const a=i/120*6.2832,d=446+Math.sin(a*5)*9+Math.sin(a*11+1)*6;q.lineTo(500+Math.cos(a)*d,500+Math.sin(a)*d)}
-  q.fill('evenodd');
-  f=q.createRadialGradient(500,500,200,500,500,495);f.addColorStop(0,'#5a1f2500');f.addColorStop(1,'#43191ecc');q.fillStyle=f;q.fillRect(0,0,1000,1000);
-  q.fillStyle=`rgba(90,28,35,${.12+k*.2})`;q.fillRect(0,0,1000,1000);
-  const back=smooth(.58,.72,k)*38;
-  folk.forEach((a,i)=>{const p=smooth(.2+i*.052,.25+i*.052,k);person(a,(1-p)*70+back,p,1.08+rnd(i)*.2)});
-  const me=smooth(.85,.91,k);person(you,(1-me)*90-16,me,1.5,calm?.6:t/330);
-  q.restore();
+const order=[4,0,2,5,3,1];  // which of the six steps up when
+const gl=hole.getContext('webgl',{antialias:false,alpha:false}),flat=gl?null:hole.getContext('2d');
+let U=null;
+const frag=`precision highp float;
+uniform sampler2D tex;uniform vec2 res,mid;uniform float R,t,k,me,w[6];
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+vec3 view(vec2 p,float n){p=clamp(p,.003,.997);return texture2D(tex,vec2((p.x+n)/3.,p.y)).rgb;}
+vec3 soft(vec2 p,float n,float b){vec3 c=view(p,n)*2.;
+  for(int i=0;i<8;i++){float a=float(i)*.7854;c+=view(p+vec2(cos(a),sin(a))*b*(mod(float(i),2.)>.5?1.:.55),n);}return c/10.;}
+float wedge(float a,float lo,float hi){float m=(lo+hi)*.5,h=(hi-lo)*.5,d=abs(mod(a-m+540.,360.)-180.);return 1.-smoothstep(h-2.,h+2.,d);}
+vec2 rip(vec2 q){float r=length(q);vec2 d=q/max(r,.001);
+  float s=sin(r*46.-t*1.5)*.0035*smoothstep(.02,.4,r);
+  vec2 n=vec2(noise(q*7.+vec2(t*.22,0.))-.5,noise(q*7.+vec2(9.,t*.19))-.5)+.45*vec2(noise(q*19.-t*.3)-.5,noise(q*19.+t*.27+4.)-.5);
+  return d*s+n*mix(.016,.026,k);}
+void main(){
+  vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y),q=(px-mid)/(2.*R);float r=length(q);
+  vec3 col=vec3(.020,.004,.008)+vec3(.30,.075,.095)*exp(-max(r-.43,0.)*5.5)*.75;
+  if(r<.53){
+    vec2 o=rip(q),p=q+o+.5,c=p-.5,d=c/max(length(c),.001);float a=degrees(atan(c.y,c.x)),b=mix(.0012,.0042,k);
+    vec3 s=soft(p,0.,b);
+    float g[6];
+    g[0]=wedge(a,-160.,-112.);g[1]=wedge(a,-58.,-25.);g[2]=wedge(a,-25.,37.);g[3]=wedge(a,37.,87.);g[4]=wedge(a,87.,146.);g[5]=wedge(a,146.,200.);
+    for(int i=0;i<6;i++){float v=g[i]*w[i];if(v>.002)s=mix(s,soft(p-d*(1.-w[i])*.09,1.,b),v);}
+    float m=max(wedge(a,-112.,-58.5),smoothstep(-.05,-.03,c.x)*(1.-smoothstep(.10,.12,c.x))*(1.-smoothstep(-.05,-.03,c.y)))*me;
+    if(m>.002)s=mix(s,soft(p-d*(1.-me)*.07,2.,b),m);
+    s+=s*(o.x+o.y)*mix(9.,6.,k);
+    float l=dot(s,vec3(.3,.59,.11));
+    s=mix(s,vec3(l),.35)*mix(vec3(.84,.77,.76),vec3(.60,.155,.165),smoothstep(0.,.85,k));
+    s*=1.-.55*smoothstep(.2,.5,r);
+    float e=.465+(noise(vec2(atan(q.y,q.x)*2.5+20.,t*.12))-.5)*.035;
+    col=mix(s,col,smoothstep(e-.075,e+.02,r));
+  }
+  col+=(hash(px+fract(t)*91.)-.5)*.035;
+  gl_FragColor=vec4(col,1.);
+}`;
+function ready(){
+  if(gl){
+    const pr=gl.createProgram();
+    for(const[k,src]of[[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,frag]]){
+      const h=gl.createShader(k);gl.shaderSource(h,src);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h));gl.attachShader(pr,h)}
+    gl.linkProgram(pr);gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+    const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
+    for(const[p,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,p,v);
+    U={};for(const n of['res','mid','R','t','k','me','w'])U[n]=gl.getUniformLocation(pr,n);
+  }else U={};
+  under(0);
 }
 function under(t){
   const b=$('surface').getBoundingClientRect(),w=hole.clientWidth,h=hole.clientHeight;
   if(b.top>innerHeight||b.bottom<0)return;
-  const d=Math.min(devicePixelRatio||1,2);
-  if(hole.width!==Math.round(w*d)||hole.height!==Math.round(h*d)){hole.width=Math.round(w*d);hole.height=Math.round(h*d)}
   const k=clamp(-b.top/(b.height-innerHeight));
-  says.forEach((p,i)=>{const a=[-1,.27,.54,.8][i],z=[.22,.5,.76,9][i];p.style.opacity=smooth(a,a+.04,k)*(1-smooth(z,z+.04,k))});
-  scene(k,t);
-  const R=mix(Math.min(w*.46,h*.32),Math.min(w*.34,h*.21),smooth(0,.95,k)),x=w/2,y=h*.43;
-  hg.setTransform(d,0,0,d,0,0);hg.clearRect(0,0,w,h);
-  const gl=hg.createRadialGradient(x,y,R*.8,x,y,R*2.1);gl.addColorStop(0,'#6b232b99');gl.addColorStop(1,'#05010200');hg.fillStyle=gl;hg.fillRect(0,0,w,h);
-  const st=2,amp=calm?0:R*.016;
-  for(let v=0;v<2*R;v+=st){const o=Math.sin(v/R*9+t/900)*amp+Math.sin(v/R*23-t/600)*amp*.45;
-    hg.drawImage(sky,0,v/(2*R)*1000,1000,Math.min(st/(2*R)*1000,1000-v/(2*R)*1000),x-R+o,y-R+v,2*R,st+.5)}
+  says.forEach((p,i)=>{const a=[-1,.24,.56,.84][i],z=[.2,.52,.78,9][i];p.style.opacity=smooth(a,a+.04,k)*(1-smooth(z,z+.04,k))});
+  if(!U)return;
+  const d=Math.min(devicePixelRatio||1,1.5),W2=Math.round(w*d),H2=Math.round(h*d);
+  if(hole.width!==W2||hole.height!==H2){hole.width=W2;hole.height=H2}
+  const R=mix(Math.min(w*.49,h*.35),Math.min(w*.4,h*.255),smooth(0,.95,k))*d;
+  const gone=smooth(.55,.68,k),back=smooth(.91,.97,k),me=smooth(.79,.86,k),who=[];
+  order.forEach((p,i)=>who[p]=Math.max(smooth(.2+i*.045,.25+i*.045,k)*(1-gone),back));
+  if(gl){
+    gl.viewport(0,0,W2,H2);gl.uniform2f(U.res,W2,H2);gl.uniform2f(U.mid,W2/2,H2*.45);gl.uniform1f(U.R,R);gl.uniform1f(U.t,t/1000%1000);
+    gl.uniform1f(U.k,k);gl.uniform1f(U.me,me);gl.uniform1fv(U.w,who);gl.drawArrays(gl.TRIANGLES,0,3);
+  }else{  // no WebGL: plain fades between the three views
+    const s=img.height,x=W2/2-R,y=H2*.45-R;flat.clearRect(0,0,W2,H2);flat.save();flat.beginPath();flat.arc(W2/2,H2*.45,R,0,7);flat.clip();
+    [1,smooth(.2,.45,k)*(1-gone),me].forEach((a,i)=>{flat.globalAlpha=a;flat.drawImage(img,i*s,0,s,s,x,y,2*R,2*R)});
+    flat.globalAlpha=.35;flat.fillStyle='#5a1c23';flat.fillRect(0,0,W2,H2);flat.restore();
+  }
 }
+img.onload=ready;img.src=window.BELOW||'images/below.jpg';
 if(!calm){const loop=t=>{under(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 // Snow falls at the top. Further down, something rises.

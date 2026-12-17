@@ -78,14 +78,6 @@ ol h3{margin-bottom:6px}
 .turn{display:grid;gap:18px;max-width:640px}
 .turn:nth-child(2){margin-left:auto}
 .turn:nth-child(3){margin-inline:auto}
-.guide{background:var(--fog)}
-.guide .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
-.guide figure{margin:0;position:sticky;top:100px}
-.guide svg{display:block;width:100%;max-height:calc(100vh - 170px);background:#8fa39b}
-.guide figcaption{font-size:15px;margin-top:10px}
-.bio{display:grid;gap:30px}
-.bio p{font-size:19px}
-.bio p:first-of-type{font-size:22px;line-height:1.5}
 .place{background:var(--fog);padding-bottom:40px}
 .place .turn{max-width:700px}
 .pool{position:relative;margin:0;height:clamp(520px,67vw,1000px);max-height:115vh;background:linear-gradient(var(--fog) 40%,var(--water) 60%);overflow:hidden}
@@ -122,10 +114,11 @@ cite{font-style:normal;color:#c9a3a1}
 #depth{position:fixed;right:max(5vw,20px);bottom:22px;z-index:15;color:#c9a3a1;font-size:15px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity 1s;pointer-events:none}
 [data-stage="4"] #depth,[data-stage="5"] #depth{opacity:1}
 
-/* eye */
-.eye{background:#050102;color:#e3c9c6;text-align:center;padding:10vh 0 16vh;overflow:hidden}
-.eye svg{display:block;width:min(150vw,1500px);margin-left:50%;transform:translateX(-50%)}
-.eye p{font:clamp(25px,3.6vw,44px)/1.25 Marcellus,Optima,serif;margin:6vh auto 0;padding:0 20px;max-width:18em}
+/* the surface, from below */
+.surface{background:#050102;color:#e3c9c6;height:520vh}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;text-align:center}
+.view canvas{position:absolute;inset:0;width:100%;height:100%}
+.view p{position:absolute;left:0;right:0;bottom:13%;margin:auto;padding:0 20px;max-width:20em;text-wrap:balance;font:clamp(24px,3.2vw,40px)/1.25 Marcellus,Optima,serif}
 .end{background:#050102;color:var(--pale)}
 .appt{max-width:760px;margin:auto;background:var(--water);padding:clamp(28px,5vw,60px)}
 .appt h2{margin-bottom:28px}
@@ -148,9 +141,6 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
 #veil.on{opacity:1;pointer-events:auto}
 
 @media(max-width:760px){
-.guide .in{grid-template-columns:minmax(0,1fr)}
-.guide figure{position:static;order:2}
-.guide svg{max-height:440px}
 .hero::after{background:linear-gradient(transparent 12%,#0d1f21b3 36%,#0d1f21b3)}
 .returned .hero::after{background:linear-gradient(transparent 20%,#2b0a0e99 50%,#2b0a0e99)}
 .serv,.talk .in,dl,footer .in{grid-template-columns:minmax(0,1fr)}
@@ -168,7 +158,7 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
   <a class="logo" href="#top">
     <svg viewBox="0 0 40 40" aria-hidden="true"><clipPath id="lc"><circle cx="20" cy="20" r="17"/></clipPath><rect id="fill" x="0" y="31" width="40" height="40" fill="#a8343f" clip-path="url(#lc)"/><circle cx="20" cy="20" r="17.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
     Red Pool Consulting</a>
-  <nav aria-label="Main"><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#change">On grief</a></nav>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#approach">Our approach</a><a href="#change">On grief</a><a href="guide.html" id="her" hidden>Maren</a></nav>
   <a class="btn" id="cta" href="#approach">Book a call</a>
 </header>
 
@@ -211,40 +201,6 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
     <div class="turn"><h2>Grief is a kind of change</h2><p>People often tell us they don't feel like themselves after a loss. That's normal. You are becoming someone who has lived through it, and that person takes a little getting used to.</p></div>
     <div class="turn"><h2>Change is rarely comfortable</h2><p>Consider the caterpillar. Inside the chrysalis it doesn't simply grow wings. It dissolves, completely, into a warm liquid, and something else is made from what is left.</p><p>We find this very reassuring.</p></div>
     <div class="turn"><h2>Nothing is ever lost</h2><p>It is only moved. It goes down, and it is kept, and it is put to use. We've seen where it goes. It's not far from the office.</p></div>
-  </div>
-</section>
-
-<section class="band guide" id="guide" data-s="1">
-  <div class="in">
-    <figure>
-      <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait of a smiling woman in a green cardigan. Water is rising in the picture.">
-        <rect width="400" height="480" fill="#a9b9b1"/><path d="M0 0H190L60 480H0Z" fill="#bccac3"/>
-        <path d="M112 190C104 92 150 52 204 52S304 96 292 196C290 244 306 268 292 300H118C98 268 114 238 112 190Z" fill="#3b2a24"/>
-        <path d="M20 480C28 384 92 350 160 336H244C314 350 372 384 380 480Z" fill="#35564c"/><path d="M244 336C314 350 372 384 380 480H268Z" fill="#294439"/>
-        <path d="M158 336L202 420 246 336Z" fill="#f2ece4"/>
-        <path d="M170 266H236V338Q203 374 170 338Z" fill="#cf9f86"/>
-        <path d="M134 180C134 112 164 92 203 92S272 112 272 180C272 250 236 296 203 296S134 250 134 180Z" fill="#e6bba2"/>
-        <path d="M222 94C256 102 272 130 272 180C272 250 236 296 203 296C248 258 250 160 222 94Z" fill="#d6a68c"/>
-        <path d="M130 190C122 110 160 74 206 74S284 110 276 192C268 152 246 128 214 116C190 142 150 146 130 190Z" fill="#4a352d"/>
-        <g fill="none" stroke="#4a352d" stroke-width="4" stroke-linecap="round"><path d="M154 168Q168 159 183 166"/><path d="M223 166Q238 159 252 168"/></g>
-        <g fill="#fff"><ellipse cx="169" cy="188" rx="13" ry="8"/><ellipse cx="237" cy="188" rx="13" ry="8"/></g>
-        <circle class="pup" cx="169" cy="188" r="6" fill="#1d1512"/><circle class="pup" cx="237" cy="188" r="6" fill="#1d1512"/>
-        <path d="M203 190Q196 216 198 224Q203 229 210 225" fill="none" stroke="#b98569" stroke-width="3.5" stroke-linecap="round"/>
-        <path id="smile" d="M178 248Q203 266 228 248" fill="none" stroke="#9c4a48" stroke-width="5" stroke-linecap="round"/>
-        <g id="tide" transform="translate(0 500)"><path d="M-40 8Q10-4 60 8T160 8T260 8T360 8T460 8V520H-40Z" fill="#14363a" opacity=".9"/><path d="M-40 8Q10-4 60 8T160 8T260 8T360 8T460 8" fill="none" stroke="#86aaa6" stroke-width="2"/></g>
-      </svg>
-      <figcaption data-after="It's a good likeness now.">Maren Poole, lead guide</figcaption>
-    </figure>
-    <div class="bio">
-      <h2 data-after="Meet your colleague">Meet your guide</h2>
-      <p>Maren Poole has been an end-of-life guide for sixteen years. She began as a hospice volunteer after caring for her father, and found she had a gift for sitting quietly with people.</p>
-      <p>She lives nearby with her husband, Tom, and two elderly cats. On weekends she bakes, gardens badly, and swims.</p>
-      <p>She swims most mornings. In the fall of 2019 she went in before breakfast and was gone for eleven days. She came home in good spirits, with dry hair.</p>
-      <p>Tom says she is much the same. She is a little taller. The cats live with a neighbor now.</p>
-      <p>Maren no longer bakes, as she can't remember what it was for. She does remember her father's funeral, from several angles, including from underneath.</p>
-      <p>Clients call her a wonderful listener. She doesn't blink during sessions, but she will if you remind her.</p>
-      <p>We like to be open with families, so you should know that Maren is still in the water. The guide you'll be meeting is very like her, and has been practicing the smile.</p>
-    </div>
   </div>
 </section>
 
@@ -302,16 +258,14 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
   <p>It isn't rising to meet you. You are sinking to meet it. It wanted us to be clear about that.</p>
 </section>
 
-<section class="eye" id="eye" data-s="5">
-  <svg viewBox="0 0 1000 440" role="img" aria-label="An enormous eye opens in the dark">
-    <defs><clipPath id="lid"><path id="lidp" d="M60 220Q500 -120 940 220Q500 560 60 220Z"/></clipPath><clipPath id="iris"><circle cx="500" cy="220" r="152"/></clipPath>
-    <radialGradient id="ball"><stop offset=".3" stop-color="#4b1b20"/><stop offset="1" stop-color="#0a0304"/></radialGradient>
-    <radialGradient id="rim"><stop offset=".55" stop-color="#1c0508" stop-opacity="0"/><stop offset="1" stop-color="#080102"/></radialGradient></defs>
-    <g clip-path="url(#lid)"><rect width="1000" height="440" fill="url(#ball)"/>
-      <g id="look"><image href="images/redpool.jpg" x="270" y="66" width="460" height="308" preserveAspectRatio="xMidYMid slice" clip-path="url(#iris)"/><circle cx="500" cy="220" r="153" fill="url(#rim)"/><ellipse id="pupil" cx="500" cy="220" rx="26" ry="104" fill="#000"/></g></g>
-    <path id="lidl" d="M60 220Q500 -120 940 220Q500 560 60 220Z" fill="none" stroke="#4b1b20" stroke-width="2"/>
-  </svg>
-  <p>There you are.</p>
+<section class="surface" id="surface" data-s="5">
+  <div class="view">
+    <canvas id="hole" role="img" aria-label="The surface of the pool seen from far below: a pale circle ringed with snowy trees. People gather at the edge and look down as it shrinks away. The last one waves."></canvas>
+    <p>You can still see the surface from here.</p>
+    <p>They've come to look for you.</p>
+    <p>They've stopped looking.</p>
+    <p>They'll be fine. One of you is already up there.</p>
+  </div>
 </section>
 
 <section class="band end" id="appointment" data-s="5">
@@ -321,6 +275,7 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
       <div><dt>Name</dt><dd>We have it</dd></div>
       <div><dt>Date</dt><dd id="date">Today</dd></div>
       <div><dt>Time</dt><dd id="time">Now</dd></div>
+      <div><dt>With</dt><dd><a href="guide.html">Maren Poole, your guide</a></dd></div>
       <div><dt>Where</dt><dd>It will come to you</dd></div>
       <div><dt>Please bring</dt><dd>What you were going to say to them</dd></div>
     </dl>
@@ -348,27 +303,23 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
 {
 const $=i=>document.getElementById(i),B=document.body,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t;
-const secs=[...document.querySelectorAll('[data-s]')],links=[...document.querySelectorAll('nav a')],lines=[...document.querySelectorAll('.down p')];
-const down=$('descent'),eye=$('eye'),thing=document.querySelector('.body');
+const secs=[...document.querySelectorAll('[data-s]')],links=[...document.querySelectorAll('nav a:not(#her)')],lines=[...document.querySelectorAll('.down p')];
+const down=$('descent'),thing=document.querySelector('.body');
 
 // The menu quietly changes its mind as you go down
 const menu=[
  {n:[['Services','services'],['Our approach','approach'],['On grief','change']],c:['Book a call','approach'],t:'Red Pool Consulting'},
- {n:[['Services','services'],['Your guide','guide'],['On change','change']],c:['Come and see us','place'],t:'Red Pool Consulting'},
+ {n:[['Services','services'],['Our approach','approach'],['On change','change']],c:['Come and see us','place'],t:'Red Pool Consulting'},
  {n:[['Surfaces','services'],['Approach it','place'],['Change','change']],c:['Come closer','packages'],t:'Red Pool'},
  {n:[['Wade','packages'],['Ask it','faq'],['Change','said']],c:['Wade in','descent'],t:'The pool'},
- {n:[['Down','eye'],['Down','eye'],['Down','eye']],c:['Let go','eye'],t:'Down'},
- {n:[['Here','appointment'],['Here','appointment'],['Here','appointment']],c:['You are booked','appointment'],t:'There you are'}];
+ {n:[['Down','surface'],['Down','surface'],['Down','surface']],c:['Let go','surface'],t:'Down'},
+ {n:[['Here','appointment'],['Here','appointment'],['Here','appointment']],c:['You are booked','appointment'],t:'There you were'}];
 let stage=0,prog=0,on=false;
 const label=()=>$('amb').textContent=on?'Stop ambience':'Play calming ambience';
 function setStage(s){
   if(s===stage)return;stage=s;B.dataset.stage=s;const m=menu[s];
   links.forEach((a,i)=>{a.textContent=m.n[i][0];a.href='#'+m.n[i][1]});
-  $('cta').textContent=m.c[0];$('cta').href='#'+m.c[1];document.title=m.t;
-}
-function lid(o){
-  const h=340*o,d=`M60 220Q500 ${220-h} 940 220Q500 ${220+h} 60 220Z`;
-  $('lidp').setAttribute('d',d);$('lidl').setAttribute('d',d);
+  $('her').hidden=s<3;$('her').textContent=['','','','Maren','Down','Here'][s];$('cta').textContent=m.c[0];$('cta').href='#'+m.c[1];document.title=m.t;
 }
 function scroll(){
   const H=innerHeight,max=document.documentElement.scrollHeight-H;
@@ -378,29 +329,67 @@ function scroll(){
   $('fill').setAttribute('y',mix(31,2,prog));
   const r=down.getBoundingClientRect(),k=clamp((H*.35-r.top)/(r.height-H*.3));
   $('depth').textContent=stage>4?'Depth: yes':Math.round(k*354)+' m down';
-  const er=eye.querySelector('svg').getBoundingClientRect();
-  lid(calm?1:clamp((H*.8-(er.top+er.height/2))/(H*.4)));
+  if(calm)under(0);
   if(!calm&&r.top<H&&r.bottom>0){
     thing.style.transform=`translateX(${mix(45,-45,k)}vw)`;
     lines.forEach((p,i)=>{const b=p.parentElement.getBoundingClientRect().top+p.offsetTop,q=clamp((b-H*.4)/H,-1,1);
       p.style.transform=`translateX(${q*(i%2?-1:1)*(10+i*7)}px) rotate(${q*(i%2?1:-1)*i*.5}deg)`;
       p.style.opacity=q<0?clamp(1+q*2.2,.12):1});
   }
-  // The portrait fills up while you read. On phones it follows the picture instead.
-  const gs=$('guide').getBoundingClientRect(),pic=document.querySelector('.guide svg').getBoundingClientRect();
-  const w=innerWidth>760?clamp((H*.1-gs.top)/(gs.height-H*.75)):clamp((H*.5-pic.top)/(H*.6));
-  $('tide').setAttribute('transform',`translate(${w*30} ${mix(490,208,w)})`);
-  const g2=clamp(w*2-.5);
-  $('smile').setAttribute('d',`M${178-g2*20} ${248-g2*12}Q203 ${266+g2*16} ${228+g2*20} ${248-g2*12}`);
-  document.querySelectorAll('.pup').forEach(e=>e.setAttribute('r',6+g2*2));
   tune();
 }
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);
 
-// It looks at you
-addEventListener('pointermove',e=>{if(stage<4)return;const r=eye.querySelector('svg').getBoundingClientRect();
-  const x=clamp((e.clientX-r.left-r.width/2)/innerWidth*2,-1,1),y=clamp((e.clientY-r.top-r.height/2)/innerHeight*2,-1,1);
-  $('look').setAttribute('transform',`translate(${x*70} ${y*26})`)});
+// The surface, from below. Someone new arrives each time you look.
+const hole=$('hole'),hg=hole.getContext('2d'),sky=document.createElement('canvas'),q=sky.getContext('2d'),says=[...document.querySelectorAll('.view p')];
+sky.width=sky.height=1000;
+const rnd=i=>{const x=Math.sin(i*127.1+3)*43758.5;return x-Math.floor(x)};
+const trees=Array.from({length:40},(_,i)=>({a:i/40*6.283+rnd(i)*.16,h:105+rnd(i+90)**2*175,w:50+rnd(i+50)*26,c:rnd(i+20)})).sort((a,b)=>b.h-a.h);
+const folk=[3.35,2.75,.35,4.2,5.75,2.1,1.2],you=0;
+const smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+function person(a,out,alpha,size,wave){
+  if(alpha<=0)return;
+  q.save();q.translate(500,500);q.rotate(a);q.translate(0,490+out);q.scale(size,size);q.globalAlpha=alpha;
+  q.fillStyle=q.strokeStyle=wave===undefined?'#160a0c':'#7d0f1b';
+  q.beginPath();q.moveTo(-40,30);q.bezierCurveTo(-42,-50,-46,-118,-18,-128);q.lineTo(18,-128);q.bezierCurveTo(46,-118,42,-50,40,30);q.fill();
+  q.beginPath();q.ellipse(0,-154,20,25,0,0,7);q.fill();
+  if(wave!==undefined){q.lineWidth=17;q.lineCap=q.lineJoin='round';q.beginPath();q.moveTo(26,-114);q.lineTo(62,-140);q.lineTo(62+Math.sin(wave)*24,-204);q.stroke()}
+  q.restore();
+}
+function scene(k,t){
+  q.clearRect(0,0,1000,1000);q.save();q.beginPath();q.arc(500,500,492,0,7);q.clip();
+  let f=q.createRadialGradient(500,500,40,500,500,500);f.addColorStop(0,'#f6f1f0');f.addColorStop(.6,'#cdc9c8');f.addColorStop(1,'#8d8685');
+  q.fillStyle=f;q.fillRect(0,0,1000,1000);
+  for(const e of trees){q.save();q.translate(500,500);q.rotate(e.a);q.translate(0,470);
+    for(const side of[-1,1]){q.fillStyle=side<0?`rgb(${196+e.c*26},${194+e.c*26},${193+e.c*26})`:`rgb(${138+e.c*34},${139+e.c*34},${138+e.c*34})`;
+      q.beginPath();q.moveTo(0,-e.h);for(let n=1;n<=5;n++){const y=-e.h+e.h*n/5,w=e.w*(.25+n*.15);q.lineTo(side*w,y);q.lineTo(side*w*.5,y-4)}q.lineTo(0,0);q.fill()}
+    q.restore()}
+  q.fillStyle='#ece7e6';q.beginPath();q.arc(500,500,500,0,7);
+  for(let i=120;i>=0;i--){const a=i/120*6.2832,d=446+Math.sin(a*5)*9+Math.sin(a*11+1)*6;q.lineTo(500+Math.cos(a)*d,500+Math.sin(a)*d)}
+  q.fill('evenodd');
+  f=q.createRadialGradient(500,500,200,500,500,495);f.addColorStop(0,'#5a1f2500');f.addColorStop(1,'#43191ecc');q.fillStyle=f;q.fillRect(0,0,1000,1000);
+  q.fillStyle=`rgba(90,28,35,${.12+k*.2})`;q.fillRect(0,0,1000,1000);
+  const back=smooth(.58,.72,k)*38;
+  folk.forEach((a,i)=>{const p=smooth(.2+i*.052,.25+i*.052,k);person(a,(1-p)*70+back,p,1.08+rnd(i)*.2)});
+  const me=smooth(.85,.91,k);person(you,(1-me)*90-16,me,1.5,calm?.6:t/330);
+  q.restore();
+}
+function under(t){
+  const b=$('surface').getBoundingClientRect(),w=hole.clientWidth,h=hole.clientHeight;
+  if(b.top>innerHeight||b.bottom<0)return;
+  const d=Math.min(devicePixelRatio||1,2);
+  if(hole.width!==Math.round(w*d)||hole.height!==Math.round(h*d)){hole.width=Math.round(w*d);hole.height=Math.round(h*d)}
+  const k=clamp(-b.top/(b.height-innerHeight));
+  says.forEach((p,i)=>{const a=[-1,.27,.54,.8][i],z=[.22,.5,.76,9][i];p.style.opacity=smooth(a,a+.04,k)*(1-smooth(z,z+.04,k))});
+  scene(k,t);
+  const R=mix(Math.min(w*.46,h*.32),Math.min(w*.34,h*.21),smooth(0,.95,k)),x=w/2,y=h*.43;
+  hg.setTransform(d,0,0,d,0,0);hg.clearRect(0,0,w,h);
+  const gl=hg.createRadialGradient(x,y,R*.8,x,y,R*2.1);gl.addColorStop(0,'#6b232b99');gl.addColorStop(1,'#05010200');hg.fillStyle=gl;hg.fillRect(0,0,w,h);
+  const st=2,amp=calm?0:R*.016;
+  for(let v=0;v<2*R;v+=st){const o=Math.sin(v/R*9+t/900)*amp+Math.sin(v/R*23-t/600)*amp*.45;
+    hg.drawImage(sky,0,v/(2*R)*1000,1000,Math.min(st/(2*R)*1000,1000-v/(2*R)*1000),x-R+o,y-R+v,2*R,st+.5)}
+}
+if(!calm){const loop=t=>{under(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 // Snow falls at the top. Further down, something rises.
 const c=$('snow'),g=c.getContext('2d');let W,Hh;

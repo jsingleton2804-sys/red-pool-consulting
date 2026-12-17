@@ -417,16 +417,19 @@ function under(t){
 img.onload=ready;img.src=window.BELOW||'images/below.jpg';
 if(!calm){const loop=t=>{under(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
-// Snow falls at the top. Further down, something rises.
+// Snow falls on the lake at the top, and only there. Deep down, something rises.
 const c=$('snow'),g=c.getContext('2d');let W,Hh;
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;Hh=innerHeight;c.width=W*d;c.height=Hh*d;g.setTransform(d,0,0,d,0,0)};
 const fl=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:.8+Math.random()*2.2,v:.4+Math.random(),a:Math.random()*7}));
+const lake=$('top');
 function snow(t){
-  g.clearRect(0,0,W,Hh);const deep=stage>3,dir=deep?-.55:stage===3?-.12:1;
-  g.fillStyle=deep?'#b9656b':stage===3?'#e6b5b3':'#fff';
-  for(const f of fl){f.y=(f.y+f.v*dir*.0016+1)%1;f.x=(f.x+Math.sin(t/2600+f.a)*.0003+1)%1;
-    g.globalAlpha=(deep?.4:.75)*(f.r/3);g.beginPath();g.arc(f.x*W,f.y*Hh,f.r,0,7);g.fill()}
-  requestAnimationFrame(snow);
+  requestAnimationFrame(snow);g.clearRect(0,0,W,Hh);
+  const end=lake.getBoundingClientRect().bottom,start=down.getBoundingClientRect().top,deep=start<Hh;
+  if(end<=0&&!deep)return;
+  g.fillStyle=deep?'#b9656b':'#fff';
+  for(const f of fl){f.y=(f.y+f.v*(deep?-.55:1)*.0016+1)%1;f.x=(f.x+Math.sin(t/2600+f.a)*.0003+1)%1;
+    const y=f.y*Hh,edge=deep?y-start:end-y;if(edge<=0)continue;
+    g.globalAlpha=(deep?.4:.75)*(f.r/3)*Math.min(1,edge/80);g.beginPath();g.arc(f.x*W,y,f.r,0,7);g.fill()}
 }
 if(!calm){size();addEventListener('resize',size);requestAnimationFrame(snow)}
 

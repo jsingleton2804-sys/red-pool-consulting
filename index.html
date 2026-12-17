@@ -78,6 +78,14 @@ ol h3{margin-bottom:6px}
 .turn{display:grid;gap:18px;max-width:640px}
 .turn:nth-child(2){margin-left:auto}
 .turn:nth-child(3){margin-inline:auto}
+.guide{background:var(--fog)}
+.guide .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px);align-items:start}
+.guide figure{margin:0;position:sticky;top:100px}
+.guide svg{display:block;width:100%;max-height:calc(100vh - 170px);background:#8fa39b}
+.guide figcaption{font-size:15px;margin-top:10px}
+.bio{display:grid;gap:30px}
+.bio p{font-size:19px}
+.bio p:first-of-type{font-size:22px;line-height:1.5}
 .place{background:var(--fog);padding-bottom:40px}
 .place .turn{max-width:700px}
 .pool{position:relative;margin:0;height:clamp(520px,67vw,1000px);max-height:115vh;background:linear-gradient(var(--fog) 40%,var(--water) 60%);overflow:hidden}
@@ -140,6 +148,9 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
 #veil.on{opacity:1;pointer-events:auto}
 
 @media(max-width:760px){
+.guide .in{grid-template-columns:minmax(0,1fr)}
+.guide figure{position:static;order:2}
+.guide svg{max-height:440px}
 .hero::after{background:linear-gradient(transparent 12%,#0d1f21b3 36%,#0d1f21b3)}
 .returned .hero::after{background:linear-gradient(transparent 20%,#2b0a0e99 50%,#2b0a0e99)}
 .serv,.talk .in,dl,footer .in{grid-template-columns:minmax(0,1fr)}
@@ -203,6 +214,40 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
   </div>
 </section>
 
+<section class="band guide" id="guide" data-s="1">
+  <div class="in">
+    <figure>
+      <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portrait of a smiling woman in a green cardigan. Water is rising in the picture.">
+        <rect width="400" height="480" fill="#a9b9b1"/><path d="M0 0H190L60 480H0Z" fill="#bccac3"/>
+        <path d="M112 190C104 92 150 52 204 52S304 96 292 196C290 244 306 268 292 300H118C98 268 114 238 112 190Z" fill="#3b2a24"/>
+        <path d="M20 480C28 384 92 350 160 336H244C314 350 372 384 380 480Z" fill="#35564c"/><path d="M244 336C314 350 372 384 380 480H268Z" fill="#294439"/>
+        <path d="M158 336L202 420 246 336Z" fill="#f2ece4"/>
+        <path d="M170 266H236V338Q203 374 170 338Z" fill="#cf9f86"/>
+        <path d="M134 180C134 112 164 92 203 92S272 112 272 180C272 250 236 296 203 296S134 250 134 180Z" fill="#e6bba2"/>
+        <path d="M222 94C256 102 272 130 272 180C272 250 236 296 203 296C248 258 250 160 222 94Z" fill="#d6a68c"/>
+        <path d="M130 190C122 110 160 74 206 74S284 110 276 192C268 152 246 128 214 116C190 142 150 146 130 190Z" fill="#4a352d"/>
+        <g fill="none" stroke="#4a352d" stroke-width="4" stroke-linecap="round"><path d="M154 168Q168 159 183 166"/><path d="M223 166Q238 159 252 168"/></g>
+        <g fill="#fff"><ellipse cx="169" cy="188" rx="13" ry="8"/><ellipse cx="237" cy="188" rx="13" ry="8"/></g>
+        <circle class="pup" cx="169" cy="188" r="6" fill="#1d1512"/><circle class="pup" cx="237" cy="188" r="6" fill="#1d1512"/>
+        <path d="M203 190Q196 216 198 224Q203 229 210 225" fill="none" stroke="#b98569" stroke-width="3.5" stroke-linecap="round"/>
+        <path id="smile" d="M178 248Q203 266 228 248" fill="none" stroke="#9c4a48" stroke-width="5" stroke-linecap="round"/>
+        <g id="tide" transform="translate(0 500)"><path d="M-40 8Q10-4 60 8T160 8T260 8T360 8T460 8V520H-40Z" fill="#14363a" opacity=".9"/><path d="M-40 8Q10-4 60 8T160 8T260 8T360 8T460 8" fill="none" stroke="#86aaa6" stroke-width="2"/></g>
+      </svg>
+      <figcaption data-after="It's a good likeness now.">Maren Poole, lead guide</figcaption>
+    </figure>
+    <div class="bio">
+      <h2 data-after="Meet your colleague">Meet your guide</h2>
+      <p>Maren Poole has been an end-of-life guide for sixteen years. She began as a hospice volunteer after caring for her father, and found she had a gift for sitting quietly with people.</p>
+      <p>She lives nearby with her husband, Tom, and two elderly cats. On weekends she bakes, gardens badly, and swims.</p>
+      <p>She swims most mornings. In the fall of 2019 she went in before breakfast and was gone for eleven days. She came home in good spirits, with dry hair.</p>
+      <p>Tom says she is much the same. She is a little taller. The cats live with a neighbor now.</p>
+      <p>Maren no longer bakes, as she can't remember what it was for. She does remember her father's funeral, from several angles, including from underneath.</p>
+      <p>Clients call her a wonderful listener. She doesn't blink during sessions, but she will if you remind her.</p>
+      <p>We like to be open with families, so you should know that Maren is still in the water. The guide you'll be meeting is very like her, and has been practicing the smile.</p>
+    </div>
+  </div>
+</section>
+
 <section class="band place" id="place" data-s="2">
   <div class="in"><div class="turn"><h2>Our place in the woods</h2><p>All of our retreats take place on the property, forty minutes past the last house. There is no phone signal and there are no birds. Clients say the quiet is the first thing they notice.</p><p>The pool was here when we bought the land. It is not on the survey. It was smaller then.</p></div></div>
 </section>
@@ -227,7 +272,7 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
     <div class="lead"><h2>Common questions</h2></div>
     <dl>
       <div><dt>Is the water cold?</dt><dd>It's exactly the temperature you are. Most people can't tell where they stop.</dd></div>
-      <div><dt>How deep is it?</dt><dd>We let down three hundred metres of rope. It came back up four hundred.</dd></div>
+      <div><dt>How deep is it?</dt><dd>We let down three hundred meters of rope. It came back up four hundred.</dd></div>
       <div><dt>Is it blood?</dt><dd>We had it tested, and no. The lab did ask us to stop sending samples, as the samples had started asking for us.</dd></div>
       <div><dt>Will I still be myself?</dt><dd>Someone will. They'll answer to your name and be very good with your children.</dd></div>
       <div><dt>Can I bring my dog?</dt><dd>You can bring your dog as far as the gate. You'll see.</dd></div>
@@ -293,7 +338,7 @@ footer h3{font-size:20px;color:var(--pale);margin-bottom:10px}
   </div>
 </footer>
 <section class="last" data-s="5"><button class="btn" id="up">Return to the surface</button></section>
-<p class="credit">A parody. Red Pool Consulting is not a real business. Inspired by <a href="https://scpwiki.com/scp-354">“SCP-354”</a> by Dave Rapp, from the SCP Wiki. Photograph by stephlynch and Jim Sorbie, recoloured at the top of the page. Both licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, as is this page.</p>
+<p class="credit">A parody. Red Pool Consulting is not a real business. Inspired by <a href="https://scpwiki.com/scp-354">“SCP-354”</a> by Dave Rapp, from the SCP Wiki. Photograph by stephlynch and Jim Sorbie, recolored at the top of the page. Both licensed under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, as is this page.</p>
 
 <div id="depth" aria-hidden="true"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -309,7 +354,7 @@ const down=$('descent'),eye=$('eye'),thing=document.querySelector('.body');
 // The menu quietly changes its mind as you go down
 const menu=[
  {n:[['Services','services'],['Our approach','approach'],['On grief','change']],c:['Book a call','approach'],t:'Red Pool Consulting'},
- {n:[['Services','services'],['Our approach','approach'],['On change','change']],c:['Come and see us','place'],t:'Red Pool Consulting'},
+ {n:[['Services','services'],['Your guide','guide'],['On change','change']],c:['Come and see us','place'],t:'Red Pool Consulting'},
  {n:[['Surfaces','services'],['Approach it','place'],['Change','change']],c:['Come closer','packages'],t:'Red Pool'},
  {n:[['Wade','packages'],['Ask it','faq'],['Change','said']],c:['Wade in','descent'],t:'The pool'},
  {n:[['Down','eye'],['Down','eye'],['Down','eye']],c:['Let go','eye'],t:'Down'},
@@ -341,6 +386,13 @@ function scroll(){
       p.style.transform=`translateX(${q*(i%2?-1:1)*(10+i*7)}px) rotate(${q*(i%2?1:-1)*i*.5}deg)`;
       p.style.opacity=q<0?clamp(1+q*2.2,.12):1});
   }
+  // The portrait fills up while you read. On phones it follows the picture instead.
+  const gs=$('guide').getBoundingClientRect(),pic=document.querySelector('.guide svg').getBoundingClientRect();
+  const w=innerWidth>760?clamp((H*.1-gs.top)/(gs.height-H*.75)):clamp((H*.5-pic.top)/(H*.6));
+  $('tide').setAttribute('transform',`translate(${w*30} ${mix(490,208,w)})`);
+  const g2=clamp(w*2-.5);
+  $('smile').setAttribute('d',`M${178-g2*20} ${248-g2*12}Q203 ${266+g2*16} ${228+g2*20} ${248-g2*12}`);
+  document.querySelectorAll('.pup').forEach(e=>e.setAttribute('r',6+g2*2));
   tune();
 }
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);
